@@ -1,0 +1,75 @@
+. <html>
+    <head>
+        <title>Form Validation</title>
+        <script>
+            function validateForm() {
+              var name = document.getElementById("name").value;
+              var pwd = document.getElementById("password").value;
+              var cpwd = document.getElementById("confirm-password").value;
+              var domain = document.getElementById("domain").value;
+              var gender = document.querySelector('input[name="gender"]:checked');
+              var hobbies = document.querySelectorAll('input[name="hobbies"]:checked');
+              var dept = document.getElementById("department").value;
+              if(name===""){
+                alert("Name must be filled out");
+                return false;
+              }
+              if(pwd===""){
+                alert("Password must be filled out");
+                return false;
+              }
+              if(cpwd===""){
+                alert("Confirm Password must be filled out");
+                return false;
+              }
+              if(pwd !== cpwd){
+                alert("Passwords do not match");
+                return false;
+              }
+              if(domain===""){
+                alert("Domain must be filled out");
+                return false;
+              }
+              if(!gender){
+                alert("Gender must be selected");
+                return false;
+              }
+                if(hobbies.length === 0){
+                    alert("At least one hobby must be selected");
+                    return false;
+                }
+                if(dept===""){
+                    alert("Department must be selected");
+                    return false;
+                }
+                alert("Registration successful!");
+                return true;
+            }
+        </script>
+    </head>
+    <body>
+      <center>
+        <h2>Registration Form</h2>
+      </center>
+      <form action="success.html" method="get" onsubmit="return formValidation()">
+        Name: <input type="text" id="name"><br><br>
+        Password: <input type="password" id="password"><br><br>
+        Confirm Password: <input type="password" id="confirm-password"><br><br>
+        Domain: <textarea id="domain" rows="5" cols="30"></textarea><br><br>
+        Gender:<input type="radio" name="gender" value="male"> Male
+        <input type="radio" name="gender" value="female"> Female<br><br>
+        Hobbies:<input type="checkbox" name="hobbies" value="sports"> Sports
+        <input type="checkbox" name="hobbies" value="reading"> reading
+        <input type="checkbox" name="hobbies" value="yoga"> yoga<br><br>
+        Department:<select name="department" id="department">
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="CSIT">CSIT</option>
+            <option value="AIDS">AIDS</option>
+        </select><br><br>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+      </form>
+    </body>
+</html>
